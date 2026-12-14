@@ -1,0 +1,79 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--size-text)/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; letter-spacing: -0.03em; line-height: 0.92; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: #fff; }
+
+.wrap { padding-inline: var(--margin); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* masked line rise */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.line-mask > span { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease-out); }
+.is-in .line-mask > span { transform: none; }
+.is-in .line-mask:nth-child(2) > span { transition-delay: 0.09s; }
+.is-in .line-mask:nth-child(3) > span { transition-delay: 0.18s; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  height: 48px; padding: 0 22px; border-radius: 9999px; border: 0;
+  background: var(--accent); color: #fff; text-decoration: none; cursor: pointer;
+  font: 500 0.9375rem/1 var(--font-display); letter-spacing: 0.01em;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s;
+}
+.btn:hover { background: #095f9a; transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn--light { background: #fff; color: var(--ink); }
+.btn--light:hover { background: #eee; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .line-mask > span { transform: none; }
+}
+
+/* staggered entrance: hidden only when JS runs, so content never stays hidden without it */
+.js [data-rise] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.js .is-in [data-rise], .js [data-rise].is-in { opacity: 1; transform: none; }
+[data-reveal-img] { overflow: hidden; }
+.js [data-reveal-img] { clip-path: inset(12% 0 0 0); transition: clip-path 1.3s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.js [data-reveal-img] img { scale: 1.08; transition: scale 1.6s var(--ease-out), transform 1.2s var(--ease-out); }
+.js .is-in [data-reveal-img] { clip-path: inset(0 0 0 0); }
+.js .is-in [data-reveal-img] img { scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rise], .js [data-reveal-img] { opacity: 1; transform: none; clip-path: none; }
+  .js [data-reveal-img] img { scale: 1; }
+}
+
+.section { padding-block: var(--section) 0; }
+.h2 { font-size: var(--size-h2); text-transform: uppercase; }
+.h3 { font-size: var(--size-h3); font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+.lede { font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.5; max-width: 40ch; }
+.text-link { display: inline-flex; align-items: center; gap: 10px; font: 500 1rem/1 var(--font-display); text-decoration: none; padding-block: 8px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; transition: background-size 0.4s var(--ease-out); }
+.text-link:hover { background-size: 0% 2px; background-position: 100% 100%; }
+.text-link .arrow { transition: transform 0.3s var(--ease-out); }
+.text-link:hover .arrow { transform: translateX(4px); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 9999px; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+.curtain { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--navy); pointer-events: none;
+  animation: curtain-lift 0.95s var(--ease-inout) 0.12s both; }
+.curtain svg { animation: curtain-mark 0.95s var(--ease-out) both; }
+@keyframes curtain-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes curtain-mark { 0% { opacity: 0; transform: translateY(16px); } 35% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
+
+/* WebGL image layer: one fixed canvas above the page, below overlays; its <img>s stay for layout and alt text. */
+.gl-images { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.gl-on img[data-gl-live] { opacity: 0; }
+.gl-on [data-reveal-img]:has(img[data-gl-live]) { clip-path: none; }

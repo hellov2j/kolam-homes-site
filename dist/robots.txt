@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kolamhomes.example/sitemap.xml

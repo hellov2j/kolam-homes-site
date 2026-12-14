@@ -1,0 +1,31 @@
+.pindex-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; padding-block: clamp(56px, 8vw, 128px) 56px; }
+.pindex-title { font-size: var(--size-h2); text-transform: uppercase; }
+.pindex-side { display: grid; gap: 24px; justify-items: start; }
+.pindex-tabs { display: flex; gap: 8px; margin-bottom: 40px; }
+.pindex-tabs button { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 9999px; border: 0; cursor: pointer; background: var(--ground-2); color: var(--ink); font: 500 1rem/1 var(--font-display); transition: background-color 0.3s, color 0.3s; }
+.pindex-tabs button:hover { background: #e7e3dc; }
+.pindex-tabs button[aria-selected='true'] { background: var(--ink); color: #fff; }
+.pindex-count { font-size: 0.8125rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.pindex-ongoing { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px var(--gap); }
+.pindex-ongoing > li:nth-child(3n+2) { margin-top: clamp(40px, 6vw, 112px); }
+.pindex-done { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(56px, 8vw, 128px); }
+.done { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 72px); align-items: end; }
+.done--alt { grid-template-columns: 1fr 1.25fr; }
+.done--alt .done-media { order: 2; }
+.done-media { overflow: hidden; border-radius: var(--radius-sm) var(--corner) var(--radius-sm) var(--radius-sm); background: var(--ground-2); }
+.done-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.done-text { display: grid; gap: 12px; max-width: 44ch; padding-bottom: 8px; }
+.done-name { font-size: clamp(2.25rem, 4.6vw, 4.5rem); text-transform: uppercase; }
+.done-area { color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .pindex-head { grid-template-columns: 1fr; }
+  .pindex-ongoing { grid-template-columns: 1fr 1fr; }
+  .pindex-ongoing > li:nth-child(3n+2) { margin-top: 0; }
+  .pindex-ongoing > li:nth-child(even) { margin-top: 56px; }
+}
+@media (max-width: 600px) {
+  .pindex-ongoing { grid-template-columns: 1fr; }
+  .pindex-ongoing > li:nth-child(even) { margin-top: 0; }
+  .done, .done--alt { grid-template-columns: 1fr; }
+  .done--alt .done-media { order: 0; }
+}

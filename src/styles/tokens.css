@@ -1,0 +1,36 @@
+@font-face { font-family: 'General Sans'; src: url('/fonts/General-Sans-400.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/General-Sans-500.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-400.woff') format('woff'); font-weight: 400; font-display: swap; }
+
+:root {
+  /* brand (DESIGN.md, measured from lifestyleinvestments.org) */
+  --ground: #ffffff;
+  --ground-2: #f3f1ed;        /* one tone step for alternate surfaces */
+  --ink: #141414;
+  --ink-soft: #4a4a4a;
+  --accent: #0b72b9;          /* actions only */
+  --copper: #b9782f;          /* logo metal */
+  --navy: #0a0a3c;            /* footer field */
+  --copper-light: #d29a55;    /* copper on navy */
+  --on-dark: #f6f3ee;
+
+  --font-display: 'General Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Satoshi', 'General Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  /* three working sizes + two helpers */
+  --size-display: clamp(4rem, 11.2vw, 13.5rem);
+  --size-h2: clamp(2.5rem, 6.4vw, 7rem);
+  --size-h3: clamp(1.5rem, 2.2vw, 2rem);
+  --size-text: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --size-small: 0.875rem;
+
+  --margin: clamp(12px, 1.6vw, 28px);
+  --gap: 12px;
+  --section: clamp(96px, 14vw, 220px);
+  --corner: 40px;             /* brand card corner */
+  --radius-sm: 8px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.5s;
+}

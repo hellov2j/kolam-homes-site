@@ -1,0 +1,30 @@
+.contact-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; padding-block: clamp(56px, 8vw, 128px) 64px; }
+.contact-title { font-size: var(--size-display); text-transform: uppercase; line-height: 0.86; letter-spacing: -0.035em; }
+.contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+.contact-form-wrap { display: grid; gap: 28px; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gap); }
+.field { display: grid; gap: 8px; align-content: start; }
+.field--wide, .contact-submit { grid-column: 1 / -1; }
+.field label { font: 500 0.9375rem/1.2 var(--font-display); }
+.field input, .field select, .field textarea { width: 100%; font: inherit; color: var(--ink); background: var(--ground-2); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 14px 16px; transition: border-color 0.2s, background-color 0.2s; }
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:hover, .field select:hover, .field textarea:hover { background: #ebe7e0; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+.field [aria-invalid='true'] { border-color: #b3261e; }
+.field-error { color: #b3261e; font-size: var(--size-small); }
+.field-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-submit { justify-self: start; height: 54px; padding: 0 32px; }
+.contact-submit[disabled] { opacity: 0.6; cursor: progress; }
+.contact-done { display: grid; gap: 12px; padding: 40px; background: var(--ground-2); border-radius: var(--radius-sm) var(--corner) var(--radius-sm) var(--radius-sm); }
+.contact-side { display: grid; gap: 32px; }
+.contact-side figure { margin: 0; overflow: hidden; border-radius: var(--radius-sm) var(--corner) var(--radius-sm) var(--radius-sm); }
+.contact-side img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.contact-details { margin: 0; display: grid; gap: 18px; }
+.contact-details dt { font-size: var(--size-small); color: var(--ink-soft); }
+.contact-details dd { margin: 4px 0 0; font-size: 1.125rem; }
+.contact-details a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .contact-head, .contact-grid { grid-template-columns: 1fr; }
+  .contact-side img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) { .contact-form { grid-template-columns: 1fr; } }
